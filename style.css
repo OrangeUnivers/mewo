@@ -1,0 +1,44 @@
+body {
+    font-family: Omori;
+    font-weight: 400;
+    image-rendering: pixelated;
+    overflow: hidden;
+}
+#mewo-holder {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#text-holder,
+#scare-holder {
+    width: 100vw;
+    height: calc(100vh - 130px);
+    position: fixed;
+    top: 130px;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    /* color: #fafafa; */
+    color: #000000;
+    opacity: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+#text-holder.scared {
+    transition: opacity 20s ease-in;
+}
+#scare-holder {
+    font-weight: 800;
+    transition: transform 20ms linear, opacity 30s ease-in;
+}

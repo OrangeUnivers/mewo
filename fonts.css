@@ -1,0 +1,12 @@
+@font-face {
+    font-family: Omori;
+    font-style: normal;
+    font-weight: 400;
+    src: url(fonts/omofont.ttf) format("truetype");
+}
+@font-face {
+    font-family: Omori;
+    font-style: normal;
+    font-weight: 800;
+    src: url(fonts/omofont-scary.ttf) format("truetype");
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mewo</title>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="mewo1.ico">
+</head>
+<body>
+    <div id="mewo-holder"><img id="mewo" src="mewo.gif" alt="" height="80px"></div>
+    <div id="text-holder">Waiting for something to happen?</div>
+    <div id="scare-holder">Waiting for something to happen?</div>
+    <script>
+        // Create the worker from an external file
+        const worker = new Worker('worker.js');
+
+        // Listen for messages from the worker
+        worker.onmessage = (e) => {
+            document.querySelector(`head>link[rel="icon"]`).href = e.data.file;
+        };
+    </script>
+    <script defer>
+        function getRandomInt(max) {
+            return Math.floor(Math.random() * max);
+        }
+        const text = document.getElementById("text-holder");
+        const scare = document.getElementById("scare-holder");
+        let multiplier = 0.001
+        const maxMultiplier = 4
+        let frameBuffer = 200
+        const minFrames = 50
+        const frameModifier = 0.99
+        let scareTicking = false
+        let currentOpacity = 0
+        
+
+        function tick() {
+            if (!scareTicking) {
+                text.style.opacity = `${currentOpacity}`;
+                if (currentOpacity <= 1) {
+                    currentOpacity += 0.01
+                    currentOpacity = Math.round(currentOpacity * 100) / 100;
+                };
+                if (currentOpacity != 1) {
+                    setTimeout(() => {
+                        requestAnimationFrame(tick);
+                    }, 500);
+                } else {
+                    scareTicking = true
+                    text.classList = "scared";
+                    setTimeout(() => {
+                        requestAnimationFrame(tick);
+                    }, 1200000);
+                }
+            } else {
+                scare.style.opacity = `1`;
+                text.style.opacity = `0`;
+                scare.style.transform = `translate(${Math.random()*2*multiplier}px, ${Math.random()*2*multiplier}px) rotate(${Math.random()*multiplier*(getRandomInt(2) == 0 ? -1 : 1)}deg)`;
+                if (multiplier != maxMultiplier) {multiplier += 0.01};
+                if (multiplier > maxMultiplier) {
+                    multiplier = maxMultiplier;
+                }
+                if (frameBuffer != minFrames) {frameBuffer *= frameModifier};
+                if (frameBuffer < minFrames) {
+                    frameBuffer = minFrames;
+                }
+                setTimeout(() => {
+                    requestAnimationFrame(tick);
+                }, frameBuffer);
+            }
+        }
+
+        setTimeout(() => {
+            requestAnimationFrame(tick);
+        }, 600000);
+    </script>
+</body>
+</html>
